@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="估算 Seedance 2.5 的 4–30 秒视频生成成本。比较火山官方费率、YWave 按秒与按次报价，以及先试样再出成片的月预算。">
+  <title>2026 Seedance 2.5 &amp; AI 视频生成成本计算器</title>
+  <style>
+    :root { color-scheme: light; --ink: #09090B; --red: #DC2626; --muted: #56565f; --line: #e4e4e8; --soft: #f6f6f8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: #FFFFFF; font: 15px/1.55 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+    main { width: min(1184px, calc(100% - 72px)); margin: auto; padding: 56px 0 44px; }
+    header { padding-bottom: 32px; }
+    h1, h2, h3, p { margin: 0; }
+    h1 { font-size: clamp(32px, 4.6vw, 62px); line-height: 1.12; letter-spacing: -.055em; }
+    h1 span { display: block; }
+    .hero-price { margin-top: 8px; font-size: .67em; letter-spacing: -.04em; }
+    .hero-price s { color: var(--muted); font-weight: 500; text-decoration-thickness: .07em; }
+    .discount { display: inline-block; border-radius: 7px; background: var(--red); color: white; padding: 3px 8px; font-weight: 700; }
+    .comparison { display: grid; justify-items: start; gap: 5px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13px; }
+    .link.conversion { background: var(--red); border-color: var(--red); }
+    .link.conversion:hover { background: #b91c1c; border-color: #b91c1c; }
+    header p { color: var(--muted); margin-top: 16px; }
+    h2 { font-size: 20px; letter-spacing: -.02em; }
+    h3 { font-size: 15px; }
+    .layout { display: grid; grid-template-columns: minmax(260px, .85fr) minmax(0, 1.7fr); gap: 20px; align-items: start; }
+    .panel, .card { border: 1px solid var(--line); border-radius: 20px; padding: 22px; min-width: 0; }
+    .controls { background: var(--soft); }
+    .field { margin-top: 18px; }
+    .label { display: flex; justify-content: space-between; gap: 8px; font-weight: 650; }
+    output, .amount { font-variant-numeric: tabular-nums; }
+    input[type=range] { width: 100%; margin: 8px 0 0; accent-color: var(--ink); }
+    input[type=checkbox] { accent-color: var(--ink); width: 17px; height: 17px; margin: 0; flex: none; }
+    select, input[type=number], textarea { width: 100%; margin-top: 6px; padding: 9px 11px; border: 1px solid #c7c7cf; border-radius: 9px; background: #fff; color: inherit; font: inherit; }
+    .toggle { display: flex; align-items: center; gap: 9px; font-weight: 650; }
+    .results { display: grid; gap: 12px; }
+    .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .featured { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .featured .caption { color: #d3d3da; }
+    .amount { display: block; font-size: clamp(22px, 2.6vw, 34px); line-height: 1.15; letter-spacing: -.045em; font-weight: 700; margin: 9px 0; overflow-wrap: anywhere; }
+    .caption, .notes { color: var(--muted); font-size: 13px; }
+    .caption + .caption { margin-top: 4px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    button, .link { padding: 10px 15px; border: 1px solid var(--ink); border-radius: 10px; background: var(--ink); color: white; font: inherit; font-weight: 650; cursor: pointer; text-decoration: none; }
+    .link.secondary { background: white; color: var(--ink); border-color: #c7c7cf; }
+    :focus-visible { outline: 2px solid #245de0; outline-offset: 3px; }
+    .notes { margin-top: 20px; border-top: 1px solid var(--line); padding-top: 18px; }
+    .notes p + p { margin-top: 7px; }
+    footer { margin-top: 20px; }
+    footer .caption { flex-basis: 100%; }
+    a { color: inherit; text-underline-offset: 3px; }
+    [hidden] { display: none !important; }
+    @media (max-width: 760px) {
+      main { width: calc(100% - 36px); padding-top: 30px; }
+      .layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 440px) {
+      .panel, .card { padding: 14px; border-radius: 15px; }
+      .cards { gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Seedance 2.5 成本计算器<span class="hero-price">官方约 <s>¥63.49</s> · YWave 长期 ¥9.90</span></h1>
+    <p>30 秒 720P，含 5 秒官方参考输入的估算示例。<strong>长期 1.56 折，省 84.4%</strong></p>
+    <p id="hero-promo" hidden><span class="discount">限时 0.76 折</span> <strong>¥4.80/条，立省 ¥58.69</strong> · 至 12 月 3 日（北京时间，含当日）</p>
+  </header>
+
+  <div class="layout">
+    <form class="panel controls" id="controls">
+      <h2>生成参数</h2>
+      <div class="field">
+        <label class="label" for="duration">单条视频时长 <output id="duration-value" for="duration">30 秒</output></label>
+        <input id="duration" type="range" min="4" max="30" value="30">
+      </div>
+      <div class="field">
+        <label class="label" for="resolution">目标分辨率</label>
+        <select id="resolution"><option>480P</option><option selected>720P</option></select>
+      </div>
+      <div class="field">
+        <label class="label" for="attempts">每条成片抽卡次数 <output id="attempts-value" for="attempts">3 次</output></label>
+        <input id="attempts" type="range" min="1" max="10" value="3">
+      </div>
+      <div class="field">
+        <label class="label" for="clips">月生成成片条数 <output id="clips-value" for="clips">20 条</output></label>
+        <input id="clips" type="range" min="1" max="500" value="20">
+      </div>
+      <div class="field">
+        <label class="label" for="official">火山官方估算口径</label>
+        <select id="official">
+          <option value="enhanced">增强版 720P · 5 秒视频参考</option>
+          <option value="no-reference">720P · 无参考预算区间</option>
+          <option value="token">方舟 · 按 Token 用量</option>
+        </select>
+      </div>
+      <div id="token-controls" hidden>
+        <div class="field">
+          <label class="label" for="tokens">每次生成的 Token 用量</label>
+          <input id="tokens" type="number" min="1" max="1000000000" step="1" inputmode="numeric" placeholder="填写同规格任务用量">
+        </div>
+        <div class="field">
+          <label class="toggle"><input id="video-input" type="checkbox"> 输入包含参考视频</label>
+        </div>
+      </div>
+      <div class="field">
+        <label class="toggle"><input id="workflow" type="checkbox" checked> 低成本试样 + 旗舰出片</label>
+        <div id="sample-controls">
+          <select id="sample" aria-label="试样模型">
+            <option value="h3">MiniMax-H3 · ¥0.65/次</option>
+            <option value="mini">Seedance 2.0 Mini · ¥0.99/次</option>
+          </select>
+        </div>
+      </div>
+    </form>
+
+    <section class="results" aria-labelledby="results-heading">
+      <h2 id="results-heading">实时官方对比与月预算</h2>
+      <p class="caption">折扣、差价和可跑条数按单次生成计算。月预算计入所选抽卡次数。</p>
+      <div class="cards" id="cards" aria-live="polite">
+        <article class="card"><h3>火山官方估算</h3><strong class="amount" id="official-month">—</strong><p class="caption" id="official-detail"></p><p class="caption" id="official-clip"></p></article>
+        <article class="card"><h3>YWave 长期按秒</h3><strong class="amount" id="seconds-month">—</strong><p class="caption" id="seconds-detail"></p><p class="caption" id="seconds-clip"></p><p class="comparison" id="seconds-comparison" hidden><strong class="discount" id="seconds-discount"></strong><span id="seconds-saving"></span><span id="seconds-runs"></span></p></article>
+        <article class="card"><h3>YWave 按条清仓</h3><strong class="amount" id="promo-month">—</strong><p class="caption" id="promo-detail"></p><p class="caption" id="promo-clip"></p><p class="comparison" id="promo-comparison" hidden><strong class="discount" id="promo-discount"></strong><span id="promo-saving"></span><span id="promo-runs"></span></p></article>
+        <article class="card featured"><h3>阶梯工作流</h3><strong class="amount" id="workflow-month">—</strong><p class="caption" id="workflow-detail"></p><p class="caption" id="workflow-clip"></p></article>
+      </div>
+      <p class="caption" id="savings" aria-live="polite"></p>
+      <div class="actions">
+        <button id="copy" type="button">复制预算单（Markdown）</button>
+        <span class="caption" id="copy-status" role="status"></span>
+      </div>
+      <textarea id="copy-fallback" aria-label="Markdown 预算单" rows="8" readonly hidden></textarea>
+    </section>
+  </div>
+
+  <noscript><p>请启用 JavaScript 以使用预算计算器。</p></noscript>
+  <section class="notes" aria-label="计费说明">
+    <p>按预计成功且计费的生成次数测算，含生成后弃用的试片。金额为生成费预算，实际以官网账单或 YWave 提交页为准。</p>
+    <p>增强版参考按 ¥1.814 ×（5 秒输入 + 输出时长）估算，30 秒约 ¥63.49。720P 无参考预算区间约 ¥1.50–2.10/输出秒。选择方舟 Token 口径后，可填入同规格任务的 Token 用量。<a href="https://docs.volcengine.com/docs/lake-ai-service/video-editing-enhanced-edition?lang=zh">增强版计费说明</a> · <a href="https://docs.volcengine.com/docs/ark/model-pricing?lang=zh">方舟模型价格</a></p>
+    <p>¥4.80/次限 720P、4–30 秒，至 2026-12-03（北京时间，含当日），以可购额度为准。清仓月预算仅用于比较按该单价采购的成本。</p>
+    <p>辅助报价：Seedance 2.0 Fast 额度较多版 720P、5–15 秒 ¥1.68/次。LJ image 2.6 1K / 2K / 4K 分别为 ¥0.05 / ¥0.075 / ¥0.125/张。</p>
+  </section>
+
+  <footer class="actions">
+    <a class="link conversion" id="conversion" href="https://yw.ljvideo.cn/?utm_source=calculator&amp;utm_medium=tool&amp;utm_campaign=seedance_cost">前往 YWave 长期按秒生成（¥10 起用） →</a>
+    <a class="link secondary" href="https://yw.ljvideo.cn/developer?utm_source=calculator&amp;utm_medium=tool&amp;utm_campaign=seedance_api">API 中心</a>
+    <p class="caption" id="conversion-basis"></p>
+  </footer>
+</main>
+
+<script>
+"use strict";
+
+// Use integer micro-yuan internally so display rounding never changes the totals.
+const PROMO_END = Date.parse("2026-12-04T00:00:00+08:00");
+const SECOND_RATES = { "480P": 240000, "720P": 330000 };
+const SAMPLES = {
+  h3: { name: "MiniMax-H3（768P / 15 秒）", cost: 650000 },
+  mini: { name: "Seedance 2.0 Mini（720P）", cost: 990000 }
+};
+
+function calculate(input, now) {
+  const { duration, resolution, attempts, clips, official, tokens, videoInput, workflow, sample } = input;
+  const secondRate = SECOND_RATES[resolution];
+  const seconds = duration * secondRate;
+  const promo = now < PROMO_END && resolution === "720P" ? 4800000 : null;
+  const usePromo = promo !== null && promo < seconds;
+  const finalCost = usePromo ? promo : seconds;
+  const sampleCost = SAMPLES[sample].cost;
+  const stepped = workflow ? (attempts - 1) * sampleCost + finalCost : null;
+  const tokenRate = videoInput ? 42 : 70;
+  let officialAttempt = null;
+  if (official === "token" && Number.isInteger(tokens) && tokens > 0 && tokens <= 1e9) {
+    officialAttempt = [tokens * tokenRate, tokens * tokenRate];
+  } else if (resolution === "720P" && official === "enhanced") {
+    const cost = (duration + 5) * 1814000;
+    officialAttempt = [cost, cost];
+  } else if (resolution === "720P" && official === "no-reference") {
+    officialAttempt = [duration * 1500000, duration * 2100000];
+  }
+  return {
+    officialAttempt, seconds, promo,
+    officialClip: officialAttempt?.map(cost => cost * attempts) ?? null,
+    secondsClip: seconds * attempts,
+    promoClip: promo === null ? null : promo * attempts,
+    workflowClip: stepped,
+    finalCost, usePromo, tokenRate, secondRate, clips
+  };
+}
+
+const yuan = new Intl.NumberFormat("zh-CN", { style: "currency", currency: "CNY" });
+const percent = new Intl.NumberFormat("zh-CN", { style: "percent", maximumFractionDigits: 1 }).format;
+const money = value => yuan.format(value / 1e6);
+const span = (low, high, format = money) => low === high ? format(low) : [low, high].map(format).join("–");
+const byId = id => document.getElementById(id);
+
+function compareAttempt(official, price) {
+  if (!official || price === null) return null;
+  const [low, high] = official;
+  const fixed = digits => value => value.toFixed(digits);
+  const discount = span(price / high * 10, price / low * 10, fixed(2));
+  let saving;
+  if (price === low && low === high) {
+    saving = "与官方同价";
+  } else if (price <= low) {
+    saving = "立省 " + span(low - price, high - price) + "/条 · 省 " +
+      span(1 - price / low, 1 - price / high, percent);
+  } else if (price >= high) {
+    saving = "多花 " + span(price - high, price - low) + "/条 · 贵 " +
+      span(price / high - 1, price / low - 1, percent);
+  } else {
+    saving = "低位多花 " + money(price - low) + "/条（贵 " + percent(price / low - 1) +
+      "），高位立省 " + money(high - price) + "/条（省 " + percent(1 - price / high) + "）";
+  }
+  return {
+    discount: price <= low ? discount + " 折" : "官方价的 " + span(price / high, price / low, percent),
+    saving,
+    runs: "官方 1 条预算可跑 " + span(low / price, high / price, fixed(1)) + " 条"
+  };
+}
+
+function report(input, now) {
+  const cost = calculate(input, now);
+  const officialDetail = input.official === "token"
+    ? (cost.officialClip ? cost.tokenRate + " 元/百万 Token" : "请填写每次生成的 Token 用量")
+    : input.resolution === "480P"
+      ? "此参考仅适用 720P，可切换方舟 Token 估算"
+      : input.official === "enhanced" ? "720P · ¥1.814/计费秒，含 5 秒参考" : "720P · ¥1.50–2.10/输出秒预算区间";
+  const promoDetail = now >= PROMO_END ? "已结束 · 2026-12-03 到期"
+    : input.resolution === "480P" ? "仅适用 720P · ¥4.80/次" : "¥4.80/次 · 至 2026-12-03（北京时间）";
+  const finalPlan = cost.usePromo ? "按条清仓" : "长期按秒";
+  const trial = input.attempts - 1;
+  const workflowDetail = !input.workflow ? "已关闭"
+    : [trial ? trial + " 次 " + SAMPLES[input.sample].name : "", "1 次旗舰（" + finalPlan + " " + money(cost.finalCost) + "）"].filter(Boolean).join(" + ");
+  const rows = [
+    ["official", "火山官方估算", cost.officialClip, officialDetail],
+    ["seconds", "YWave 长期按秒", [cost.secondsClip, cost.secondsClip], money(cost.secondRate) + "/秒 · " + input.resolution],
+    ["promo", "YWave 按条清仓", cost.promoClip === null ? null : [cost.promoClip, cost.promoClip], promoDetail],
+    ["workflow", "阶梯工作流", cost.workflowClip === null ? null : [cost.workflowClip, cost.workflowClip], workflowDetail]
+  ].map(([id, name, range, detail]) => ({
+    id, name, detail, clip: range ? span(...range) : "—",
+    month: range ? span(...range.map(value => value * input.clips)) : "—",
+    total: range?.[0] === range?.[1] ? range?.[0] : null
+  }));
+
+  const best = rows.slice(1).filter(row => row.total != null).reduce((a, b) => a.total <= b.total ? a : b);
+  const notes = [];
+  if (cost.officialClip) {
+    const difference = cost.officialClip.map(value => value - best.total);
+    const ratios = difference.map((value, index) => value / cost.officialClip[index]);
+    const verb = difference[0] >= 0 ? "预计月省" : difference[1] <= 0 ? "预计每月多花" : "月度差额（正值为节省）";
+    const signed = difference[1] <= 0 && difference[0] < 0 ? -1 : 1;
+    notes.push(best.name + "相较火山官方估算" + verb + " " +
+      span(...difference.map(value => value * input.clips * signed).sort((a, b) => a - b)) +
+      "（" + span(...ratios.map(value => value * signed).sort((a, b) => a - b), percent) + "）。");
+  }
+  if (cost.workflowClip !== null) {
+    const sameFinal = cost.finalCost * input.attempts;
+    const delta = sameFinal - cost.workflowClip;
+    notes.push("阶梯工作流相较全程使用同一旗舰档，预计月" +
+      (delta >= 0 ? "省 " : "多花 ") + money(Math.abs(delta) * input.clips) +
+      "（" + percent(Math.abs(delta) / sameFinal) + "）。");
+  }
+
+  const markdown = [
+    "## Seedance 2.5 视频生成预算",
+    "",
+    input.duration + " 秒 · " + input.resolution + " · " + input.attempts + " 次/条 · " + input.clips + " 条/月",
+    "",
+    "| 方案 | 每条成片 | 月预算 | 口径 |",
+    "| --- | ---: | ---: | --- |",
+    ...rows.map(row => "| " + [row.name, row.clip, row.month, row.detail].join(" | ") + " |"),
+    "", ...notes, "",
+    "按成功且计费次数估算，实际以官网账单或提交页为准。清仓截至 2026-12-03（北京时间）。"
+  ].join("\n");
+  const comparisons = {
+    seconds: compareAttempt(cost.officialAttempt, cost.seconds),
+    promo: compareAttempt(cost.officialAttempt, cost.promo)
+  };
+  return { rows, notes, markdown, comparisons };
+}
+
+function render() {
+  const input = {
+    duration: byId("duration").valueAsNumber,
+    resolution: byId("resolution").value,
+    attempts: byId("attempts").valueAsNumber,
+    clips: byId("clips").valueAsNumber,
+    official: byId("official").value,
+    tokens: byId("tokens").valueAsNumber,
+    videoInput: byId("video-input").checked,
+    workflow: byId("workflow").checked,
+    sample: byId("sample").value
+  };
+  byId("duration-value").value = input.duration + " 秒";
+  byId("attempts-value").value = input.attempts + " 次";
+  byId("clips-value").value = input.clips + " 条";
+  byId("token-controls").hidden = input.official !== "token";
+  byId("sample-controls").hidden = !input.workflow;
+  const now = Date.now();
+  const { rows, notes, markdown, comparisons } = report(input, now);
+  const promoActive = now < PROMO_END;
+  byId("hero-promo").hidden = !promoActive;
+  byId("conversion").textContent = promoActive
+    ? "前往 YWave 享官方 0.76–1.8 折（¥10 起用） →"
+    : "前往 YWave 长期按秒生成（¥10 起用） →";
+  byId("conversion-basis").textContent = promoActive
+    ? "720P 示例：0.76 折按 30 秒成片计，约 1.8 折按 ¥0.33/输出秒对比 ¥1.814/计费秒。"
+    : "";
+  for (const row of rows) {
+    byId(row.id + "-month").textContent = row.month;
+    byId(row.id + "-clip").textContent = row.clip === "—" ? "" : "单条成片 " + row.clip;
+    byId(row.id + "-detail").textContent = row.detail;
+  }
+  for (const [id, comparison] of Object.entries(comparisons)) {
+    byId(id + "-comparison").hidden = !comparison;
+    if (comparison) {
+      byId(id + "-discount").textContent = comparison.discount;
+      byId(id + "-saving").textContent = comparison.saving;
+      byId(id + "-runs").textContent = comparison.runs;
+    }
+  }
+  byId("savings").textContent = notes.join(" ");
+  byId("copy-fallback").value = markdown;
+  return markdown;
+}
+
+byId("controls").addEventListener("submit", event => event.preventDefault());
+byId("controls").addEventListener("input", () => {
+  byId("copy-status").textContent = "";
+  render();
+});
+byId("copy").addEventListener("click", async () => {
+  const markdown = render();
+  const fallback = byId("copy-fallback");
+  try {
+    await navigator.clipboard.writeText(markdown);
+    fallback.hidden = true;
+    byId("copy-status").textContent = "预算单已复制";
+  } catch {
+    fallback.hidden = false;
+    fallback.focus();
+    fallback.select();
+    if (document.execCommand?.("copy")) {
+      fallback.hidden = true;
+      byId("copy").focus();
+      byId("copy-status").textContent = "预算单已复制";
+    } else {
+      byId("copy-status").textContent = "预算单已选中，请使用系统复制";
+    }
+  }
+});
+window.addEventListener("focus", render);
+render();
+</script>
+</body>
+</html>

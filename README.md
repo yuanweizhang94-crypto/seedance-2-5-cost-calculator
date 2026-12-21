@@ -1,89 +1,76 @@
-# 2026 Seedance 2.5 & AI 视频生成成本计算器
+# 2026 AI 视频生成成本计算器（Seedance 2.6 · HappyWan 45s · PixVerse V7 60s · Kling 4.5）
 
-**官方约 ¥63.49，YWave 长期 ¥9.90，限时 ¥4.80。** 一条 30 秒 720P Seedance 2.5 视频的生成费对比如下。
+[![Live Calculator](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-green)](https://yuanweizhang94-crypto.github.io/seedance-2-5-cost-calculator/)
+[![API Docs](https://img.shields.io/badge/YWave%20API%20Docs-No%20Login-blue)](https://yw.ljvideo.cn/api-docs?utm_source=github&utm_medium=calculator&utm_campaign=ywave_sd26)
+[![Model Catalog](https://img.shields.io/badge/Live%20Models-yw.ljvideo.cn-orange)](https://yw.ljvideo.cn/models?utm_source=github&utm_medium=calculator&utm_campaign=ywave_sd26)
 
-| 方案 | 单条生成费 | 相当于官方价 | 单条立省 | 官方 1 条预算可跑 |
-| --- | ---: | ---: | ---: | ---: |
-| 火山增强版官方估算 | ¥63.49 | 10 折 | — | 1 条 |
-| YWave 长期按秒 | **¥9.90** | **1.56 折** | **¥53.59（省 84.4%）** | **6.4 条** |
-| YWave 限时按条 | **¥4.80** | **0.76 折** | **¥58.69（省 92.4%）** | **13.2 条** |
+**Seedance 2.6 Flash 30 秒 720P：火山参考 ¥45.30 / 增强版约 ¥63.49 → YWave 按秒 ¥3.45 / 按条 ¥2.88（省 92%–95%）。**  
+**HappyWan（万相 4.0）45 秒 720P：阿里云百炼官方 ¥27.00 → YWave 按条无参考 ¥5.18（省 80.8%）。**
 
-官方示例含 5 秒视频参考输入与 30 秒输出，按 ¥1.814/计费秒估算。YWave 长期价按 ¥0.33/输出秒计。¥4.80 限 720P、4–30 秒，有效至 2026 年 12 月 3 日（北京时间，含当日），以可购额度为准。
-
-[前往 YWave（¥10 起用）](https://yw.ljvideo.cn/?utm_source=calculator&utm_medium=github&utm_campaign=seedance_cost) · [查看计算器源码](index.html) · 觉得好用，欢迎给仓库点个 Star。
+打开在线版：[yuanweizhang94-crypto.github.io/seedance-2-5-cost-calculator](https://yuanweizhang94-crypto.github.io/seedance-2-5-cost-calculator/) · 或双击 [`index.html`](index.html) 离线使用（零构建、零第三方脚本）。
 
 [中文](#中文) · [English](#english)
 
+---
+
 ## 中文
 
-生成一条 30 秒视频，或者每月交付 500 条，抽卡分别要花多少钱？这个离线计算器把时长、分辨率、每条成功计费的生成次数和月产量换算成单条与月度预算。支持对比火山官方估算、YWave 按秒、限时按条和先试样后出片，并把结果复制成 Markdown 表格。
+### 2026-12-21 已核验公开零售价速览（1 积分 = ¥1，¥10 起充）
 
-### 打开与部署
+#### 1. Seedance 2.6（全 5 档，720P，4–30 秒）
 
-1. 下载或克隆本目录，双击 `index.html` 即可离线使用。页面只在浏览器内计算，无构建步骤、第三方脚本或运行依赖。
-2. 静态部署时上传 `index.html`，也可以直接用本目录作为独立 GitHub 仓库根目录，从分支根目录启用 GitHub Pages。部署到官网子路径时，放置同一个文件即可。
-3. 若浏览器限制剪贴板写入，点击复制后可以从选中的 Markdown 文本手动复制。
+| 档位 | 模型 ID | YWave 零售价 | 选型与省钱拐点 |
+| :--- | :--- | ---: | :--- |
+| Flash 按秒 | `model-392400771926196214` | **¥0.115/s** | 含参考视频同价；4–24 秒首选（对比火山 ¥1.51/s 省 92.4%） |
+| Flash 按条 | `model-392334768842175204` | **¥2.875/次** | **25–30 秒**比 Flash 按秒更省 |
+| Flagship 按秒 | `model-392314331259042377` | **¥0.3335/s** | 4–15 秒高质量首选 |
+| Super Deal 按条 | `model-1797839494588339` | **¥5.175/次** | 5–30 秒；**16–30 秒**比 Flagship 按秒更省 |
+| Flagship 按条（无参考） | `model-392326527665961837` | **¥8.625/次** | 26–30 秒比 Flagship 按秒更省 |
 
-### 计费口径
+#### 2. HappyWan（万相 4.0，单镜最长 45 秒）vs 阿里云百炼官方
 
-| 方案 | 计算方式 |
-| --- | --- |
-| 火山增强版 720P 示例 | ¥1.814 ×（5 秒输入参考 + 输出秒数）。30 秒输出约 ¥63.49/次。 |
-| 720P 无参考预算区间 | 约 ¥1.50–2.10 × 输出秒数。此区间用于规划。 |
-| 火山方舟 Token 估算 | 480P / 720P 输入含视频 ¥42/百万 Token，无视频 ¥70/百万 Token。填写同规格任务每次的 Token 用量，例如 API 返回的 `usage.completion_tokens`。时长或规格变动后应更新用量。 |
-| YWave 长期按秒 | 480P ¥0.24/秒，720P ¥0.33/秒。 |
-| YWave 限时按条 | 720P、4–30 秒 ¥4.80/次。截至 2026-12-03 北京时间（含当日），以可购额度为准。 |
-| 阶梯工作流 | （抽卡次数 − 1）× 试样单价 + 1 次同目标分辨率的旗舰生成费。使用当前适用且更便宜的 YWave 旗舰档。 |
+阿里云百炼官方参考价：**480P ¥0.30/s · 720P ¥0.60/s · 1080P ¥1.20/s**。
 
-每条预算乘以月成片条数得到月预算。生成成功但弃用的试片仍计入抽卡次数。阶梯工作流另与全程使用同一旗舰档比较，显示月差额和比例。清仓月预算仅用于比较按该单价采购的成本。费率为项目提供的预算快照与公开费率测算，实际以官网账单或 YWave 提交页为准。 [增强版计费说明](https://docs.volcengine.com/docs/lake-ai-service/video-editing-enhanced-edition?lang=zh) · [火山方舟价格](https://docs.volcengine.com/docs/ark/model-pricing?lang=zh)
+| 档位 | 模型 ID | 时长 | 480P | 720P | 1080P | 较官方立省 |
+| :--- | :--- | :---: | ---: | ---: | ---: | :--- |
+| Special 特惠按秒 | `model-388373234946412546` | 10–45s | **¥0.092/s** | **¥0.161/s** | **¥0.2875/s** | **69.3%–76.0%** |
+| High-Quota 高配额按秒 | `model-179675078077178843` | 5–45s | **¥0.138/s** | **¥0.299/s** | **¥0.552/s** | **50.2%–54.0%** |
+| Per-Run 按条（无参考） | `model-391156574416556714` | 5–45s | **¥3.45/次** | **¥5.175/次** | — | 45s 720P **省 80.8%** |
 
-试样可选 MiniMax-H3 特惠版（768P、15 秒，¥0.65/次）或 Seedance 2.0 Mini（720P，¥0.99/次）。辅助报价为 Seedance 2.0 Fast 额度较多版（720P、5–15 秒，¥1.68/次）及 LJ image 2.6（1K / 2K / 4K，¥0.05 / ¥0.075 / ¥0.125 每张）。
+#### 3. 其他主力模型与出图参考
 
-**例子** · 30 秒、720P、每条 3 次、每月 20 条，长期按秒预算 ¥594.00。使用两次 H3 试样和一次 ¥4.80 旗舰成片，清仓期间月预算 ¥122.00。清仓到期后，旗舰按 ¥0.33/秒计，阶梯月预算 ¥224.00。
+- **PixVerse V7 Special**（10–60s 超长镜头）：`model-1797423901545409` — 480P **¥0.115/s** · 720P **¥0.207/s** · 1080P **¥0.345/s**
+- **Kling 4.5**（10–45s）：`model-390902319505469232` — 480P **¥0.184/s** · 1080P **¥0.6325/s**
+- **Seedance 2.5**（仍在服，4–30s）：`model-380066518676792496` — 480P **¥0.2379/s** · 720P **¥0.3289/s**
+- **MiniMax-H3**（768P 15s 试样）：`model-1793543789907796` — **¥0.65/次**
+- **Magic MJ**（四宫格）：`model-389365808612900864` — 1K **¥0.575/次** · 2K **¥0.92/次**
+- **LJ image2.6**：`model-1793885493943591` — 1K **¥0.05** · 2K **¥0.075** · 4K **¥0.125**
 
-[前往 YWave 模型广场](https://yw.ljvideo.cn/?utm_source=calculator&utm_medium=tool&utm_campaign=seedance_cost) · [YWave API 中心](https://yw.ljvideo.cn/developer?utm_source=calculator&utm_medium=tool&utm_campaign=seedance_api)
+### 开发者权益
+- 个人免营业执照、免包年、**免邀请码**（「邀请码（可选）」留空即可），微信/支付宝 **¥10 起充**，积分永久不过期，失败任务自动退积分，**5% 终身推荐返积分**。
+- 免登录 Markdown API 文档：[yw.ljvideo.cn/api-docs](https://yw.ljvideo.cn/api-docs?utm_source=github&utm_medium=calculator&utm_campaign=ywave_sd26) · 配套多协议代码模板：[ywave-seedance-api-starter](https://github.com/yuanweizhang94-crypto/ywave-seedance-api-starter)
+
+---
 
 ## English
 
-Estimate the cost of generating 4–30 second Seedance 2.5 videos at 480P or 720P. Set the number of billable generations per finished clip and your monthly output. Compare public Volcengine estimates, YWave per-second pricing, its limited flat-rate offer, and a workflow that drafts cheaply before generating one final clip. Copy the result as a Markdown table.
+Interactive, zero-dependency cost calculator comparing **Seedance 2.6 (all 5 modes)**, **HappyWan / Wan 4.0 (480P/720P/1080P up to 45s)**, **PixVerse V7 (up to 60s)**, **Kling 4.5 (up to 45s)**, and **Seedance 2.5** on [**YWave (`yw.ljvideo.cn`)**](https://yw.ljvideo.cn/models?utm_source=github&utm_medium=calculator&utm_campaign=ywave_sd26) against official Volcengine & Alibaba Cloud Bailian reference rates.
 
-Open `index.html` locally or upload it to any static host or GitHub Pages. Calculation happens entirely in the browser. No build step or external assets are needed.
+- All calculations run locally in exact integer micro-yuan (`1,000,000 = CNY 1.00`) — zero floating-point drift, zero external scripts.
+- Automatically flags ineligible durations/resolutions, highlights the lowest-cost route, computes breakeven switches, models draft-to-final stepped workflows, and exports clean Markdown budget tables.
+- Key perks on YWave: no business license or invite code needed, ¥10 min top-up (WeChat/Alipay), credits never expire, auto-refund on failed jobs, and 5% lifetime referral credits.
+- Three compatible protocols with 1 API Key: `/api/open/v1` (Native), `/api/compat/v1` (New API / One-API), `/api/compat/v3` (Volcengine Ark drop-in), plus global acceleration at `https://api.lingjingcz.com`.
 
-| Plan | Estimate |
-| --- | --- |
-| Volcengine Enhanced 720P example | CNY 1.814 × (5 seconds of reference input + output seconds). A 30-second output is about CNY 63.49 per generation. |
-| 720P without reference | Planning range of CNY 1.50–2.10 per output second. |
-| ModelArk token estimate | Enter tokens per generation for your selected settings. Rates are CNY 42 per million tokens with video input and CNY 70 without, at 480P or 720P. |
-| YWave per second | CNY 0.24 at 480P or CNY 0.33 at 720P. |
-| YWave flat-rate offer | CNY 4.80 per generation at 720P for 4–30 seconds, through December 3, 2026 inclusive, Beijing time, subject to availability. |
-| Draft-to-final workflow | Use MiniMax-H3 (CNY 0.65, 768P / 15s) or Seedance 2.0 Mini (CNY 0.99, 720P) for the first N−1 runs. Use the cheaper eligible flagship rate for the final run. |
-
-Monthly estimates assume the selected number of finished clips and billable generations, including successful drafts you discard. The flat-rate monthly figure illustrates what the budget would be at that unit price. Actual charges depend on the provider bill or the checkout price. [Enhanced pricing documentation](https://docs.volcengine.com/docs/lake-ai-service/video-editing-enhanced-edition?lang=zh) · [ModelArk pricing documentation](https://docs.volcengine.com/docs/ark/model-pricing?lang=zh)
-
-[Browse YWave models](https://yw.ljvideo.cn/?utm_source=calculator&utm_medium=tool&utm_campaign=seedance_cost) · [YWave API center](https://yw.ljvideo.cn/developer?utm_source=calculator&utm_medium=tool&utm_campaign=seedance_api)
-
-## CLI 快速开始 / CLI quickstart
-
-在本目录运行以下命令。两个示例默认离线估算 YWave 按秒预算。  
-Run from this directory. Both examples default to an offline YWave per-second estimate.
+## CLI 快速开始 / CLI Quickstart
 
 ```sh
-python3 examples/ywave_api_quickstart.py --duration 30 --resolution 720P --attempts 3 --clips 20
-node examples/ywave_api_quickstart.mjs --duration 30 --resolution 720P --attempts 3 --clips 20
+python3 examples/ywave_api_quickstart.py --model seedance-2.6 --duration 30 --resolution 720P --attempts 3 --clips 20
+python3 examples/ywave_api_quickstart.py --model happywan --duration 45 --resolution 720P --attempts 2 --clips 30
+node examples/ywave_api_quickstart.mjs --model pixverse-v7 --duration 60 --resolution 1080P --attempts 1 --clips 10
+node examples/ywave_api_quickstart.mjs --model kling-4.5 --duration 30 --resolution 1080P
 ```
 
-需要 Python 3 或 Node.js 20+。如需测试鉴权，将 `YWAVE_API_KEY` 设为环境变量，从 API 中心文档选择只读 GET 路径，将其填入 `YWAVE_READ_PATH`。路径以 `/` 开头，省略基址中的 `/api/open/v1`。示例发出单次 GET 并显示 HTTP 状态。业务状态、模型 ID 和提交参数请查站内文档。  
-Requires Python 3 or Node.js 20+. For an authentication smoke test, set `YWAVE_API_KEY` in your environment and set `YWAVE_READ_PATH` to a documented read-only GET path beginning with `/`, relative to the API base. The scripts send one GET and report its HTTP status. See the API center for application-level status, model IDs, and submission fields.
-
-```sh
-python3 examples/ywave_api_quickstart.py --region cn --read-path "$YWAVE_READ_PATH"
-node examples/ywave_api_quickstart.mjs --region global --read-path "$YWAVE_READ_PATH"
-```
-
-| `--region` | API 基址 / Base URL |
-| --- | --- |
-| `cn`（默认 / default） | `https://yw.ljvideo.cn/api/open/v1` |
-| `global`（海外加速 / global） | `https://api.lingjingcz.com/api/open/v1` |
+Set `YWAVE_API_KEY` and pass `--read-path /models` (with `--region cn` or `--region global`) for an optional read-only authentication smoke test.
 
 ## 验证 / Verification
 
@@ -91,9 +78,8 @@ node examples/ywave_api_quickstart.mjs --region global --read-path "$YWAVE_READ_
 python3 verify_tool.py
 ```
 
-检查 HTML 结构、自包含资源、内联 JS 语法、计费公式、到期边界、Markdown 结果及两个 CLI 示例。验证需要 Node.js，预期输出 `0 errors`。  
-Checks HTML structure, offline assets, JavaScript syntax, pricing formulas, promotion expiry, Markdown output, and both CLI examples. Verification requires Node.js and should report `0 errors`.
+Validates HTML self-containment, inline JS syntax, exact micro-yuan formulas across all 5 model families, breakeven switches, eligibility guards, Markdown export, and both Python & Node.js CLI quickstarts (`0 errors`).
 
 ## 许可 / License
 
-代码采用 MIT 许可。 / Code is licensed under [MIT](LICENSE).
+MIT — see [LICENSE](LICENSE).

@@ -22,6 +22,12 @@
     .model-code { display: inline-block; margin-top: 4px; padding: 2px 6px; border-radius: 6px; background: rgba(9, 9, 11, 0.06); color: var(--muted); font: 11px/1.3 ui-monospace, SFMono-Regular, Menlo, monospace; word-break: break-all; }
     .featured .model-code { background: rgba(255, 255, 255, 0.14); color: #e4e4e8; }
     .hero-meta { color: var(--muted); margin-top: 12px; max-width: 78ch; }
+    .global-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; margin-bottom: 18px; padding: 13px 16px; border: 1px solid #bfdbfe; border-radius: 14px; background: #eff6ff; color: #1e3a8a; font-size: 13.5px; line-height: 1.45; }
+    .global-cta-copy { flex: 1 1 320px; min-width: 0; }
+    .global-cta strong { color: #0f172a; }
+    .global-cta code { padding: 1px 5px; border-radius: 5px; background: rgba(15, 23, 42, 0.06); color: #0f172a; font: 12px/1.3 ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
+    .global-cta .link.global-btn { background: #1d4ed8; border-color: #1d4ed8; color: #fff; white-space: nowrap; }
+    .global-cta .link.global-btn:hover { background: #1e40af; border-color: #1e40af; }
     .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
     .tab { padding: 9px 14px; border: 1px solid #c7c7cf; border-radius: 999px; background: #fff; color: var(--ink); font: inherit; font-size: 14px; font-weight: 650; cursor: pointer; }
     .tab[aria-selected="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
@@ -81,6 +87,13 @@
     <h1>2026 AI 视频生成成本计算器<span class="hero-price" id="hero-price">Seedance 2.6 Flash 30 秒 720P：官方约 <s>¥45.30–¥63.49</s> · YWave 按条 <strong>¥2.88</strong></span></h1>
     <p class="hero-meta" id="hero-meta">覆盖 Seedance 2.6（全 5 档，Super Deal 支持 30 图+10 视频+10 音频参考）、HappyWan（45 秒单镜）、PixVerse V7（60 秒超长镜，1080P 较官方省 ~62%）、Kling 4.5（480P 草稿→1080P 成片）与 Seedance 2.5。价格为 2026-12-23 YWave 公开零售价（1 积分 = ¥1，¥10 起充，免营业执照、免邀请码，失败自动退积分，5% 终身推荐返积分）。</p>
   </header>
+
+  <div class="global-cta" role="region" aria-label="Global API Key Pack for developers outside China">
+    <div class="global-cta-copy">
+      <strong>Global Developers (Outside China):</strong> Need an API key for <strong>Seedance 2.6, Kling 4.5, HappyWan 45s &amp; PixVerse V7 (44 models)</strong> without a China phone number or ICP license? Global endpoint <code>https://api.lingjingcz.com/api/open/v1</code> · Pay-as-you-go from <strong>$15</strong> (USDT / PayPal, no monthly expiry, auto-refund on failed jobs).
+    </div>
+    <a class="link global-btn" href="https://ai.gptyw.pro/video-api.html?utm_source=github_pages&amp;utm_medium=calculator_ui&amp;utm_campaign=cost_calculator" target="_blank" rel="noopener">Get Global API Key Pack →</a>
+  </div>
 
   <nav class="tabs" id="family-tabs" role="tablist" aria-label="选择模型系列">
     <button type="button" class="tab" role="tab" data-family="seedance-2.6" aria-selected="true">Seedance 2.6（5 档）</button>

@@ -4,6 +4,8 @@
 [![API Docs](https://img.shields.io/badge/YWave%20API%20Docs-No%20Login-blue)](https://yw.ljvideo.cn/api-docs?utm_source=github&utm_medium=calculator&utm_campaign=ywave_sd26)
 [![Model Catalog](https://img.shields.io/badge/Live%20Models-yw.ljvideo.cn-orange)](https://yw.ljvideo.cn/models?utm_source=github&utm_medium=calculator&utm_campaign=ywave_sd26)
 
+> **Global Developers (Outside China):** Need an API key for **Seedance 2.6, Kling 4.5, HappyWan 45s & PixVerse V7 (44 models)** without a China phone number or ICP license? Global accelerated endpoint (`https://api.lingjingcz.com/api/open/v1`), pay-as-you-go from **$15** (USDT / PayPal, no monthly expiry, auto-refund on failed jobs) → **[Get Global API Key Pack](https://ai.gptyw.pro/video-api.html?utm_source=github&utm_medium=readme&utm_campaign=cost_calculator)**
+
 **Seedance 2.6 Flash 30 秒 720P：火山参考 ¥45.30 / 增强版约 ¥63.49 → YWave 按秒 ¥3.45 / 按条 ¥2.88（省 92%–95%）。**  
 **HappyWan（万相 4.0）45 秒 720P：阿里云百炼官方 ¥27.00 → YWave 按条无参考 ¥5.18（省 80.8%）。**
 

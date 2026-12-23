@@ -79,7 +79,7 @@
 <main>
   <header>
     <h1>2026 AI 视频生成成本计算器<span class="hero-price" id="hero-price">Seedance 2.6 Flash 30 秒 720P：官方约 <s>¥45.30–¥63.49</s> · YWave 按条 <strong>¥2.88</strong></span></h1>
-    <p class="hero-meta" id="hero-meta">覆盖 Seedance 2.6（全 5 档）、HappyWan（45 秒单镜）、PixVerse V7（60 秒超长镜）、Kling 4.5 与 Seedance 2.5。价格为 2026-12-21 YWave 公开零售价（1 积分 = ¥1，¥10 起充，免营业执照、免邀请码，失败自动退积分，5% 终身推荐返积分）。</p>
+    <p class="hero-meta" id="hero-meta">覆盖 Seedance 2.6（全 5 档，Super Deal 支持 30 图+10 视频+10 音频参考）、HappyWan（45 秒单镜）、PixVerse V7（60 秒超长镜，1080P 较官方省 ~62%）、Kling 4.5（480P 草稿→1080P 成片）与 Seedance 2.5。价格为 2026-12-23 YWave 公开零售价（1 积分 = ¥1，¥10 起充，免营业执照、免邀请码，失败自动退积分，5% 终身推荐返积分）。</p>
   </header>
 
   <nav class="tabs" id="family-tabs" role="tablist" aria-label="选择模型系列">
@@ -154,9 +154,10 @@
   </div>
 
   <section class="aux-strip" aria-label="辅助模型与图片参考价">
-    <h2>辅助短视频与出图参考价（2026-12-21 公开零售价）</h2>
+    <h2>辅助短视频与出图参考价（2026-12-23 公开零售价）</h2>
     <div class="aux-grid">
       <div class="aux-item"><strong>MiniMax-H3</strong> · 768P 15 秒 <strong>¥0.65/次</strong><br><code class="model-code">model-1793543789907796</code></div>
+      <div class="aux-item"><strong>Banana 3（香蕉 3）</strong> · 1K <strong>¥0.345</strong> · 2K <strong>¥0.46</strong> · 4K <strong>¥0.69</strong><br><code class="model-code">model-1796815661017002</code></div>
       <div class="aux-item"><strong>Magic MJ（四宫格）</strong> · 1K <strong>¥0.575/次</strong> · 2K <strong>¥0.92/次</strong><br><code class="model-code">model-389365808612900864</code></div>
       <div class="aux-item"><strong>LJ image2.6</strong> · 1K <strong>¥0.05</strong> · 2K <strong>¥0.075</strong> · 4K <strong>¥0.125</strong><br><code class="model-code">model-1793885493943591</code></div>
     </div>
@@ -236,7 +237,7 @@ const FAMILIES = {
         minDuration: 5,
         maxDuration: 30,
         rates: { "720P": 5175000 },
-        note: "¥5.175/次 · 5–30 秒 · 16–30 秒胜 Flagship 按秒"
+        note: "¥5.175/次 · 5–30 秒 · 30 图+10 视频+10 音频参考 · >=16 秒胜 Flagship 按秒"
       },
       {
         id: "sd26-flag-run",
@@ -311,7 +312,7 @@ const FAMILIES = {
         minDuration: 10,
         maxDuration: 60,
         rates: { "480P": 115000, "720P": 207000, "1080P": 345000 },
-        note: "10–60 秒超长镜头"
+        note: "10–60 秒超长镜头 · 1080P 较官方约 ¥0.90/s 省 ~62%"
       }
     ]
   },
@@ -322,7 +323,7 @@ const FAMILIES = {
     defaultDuration: 30,
     resolutions: ["480P", "1080P"],
     defaultResolution: "1080P",
-    durationHint: "Kling 4.5 支持 10–45 秒（480P / 1080P）",
+    durationHint: "Kling 4.5 支持 10–45 秒（480P 草稿试跑 → 1080P 正式成片）",
     officialVendor: "none",
     routes: [
       {
@@ -333,7 +334,7 @@ const FAMILIES = {
         minDuration: 10,
         maxDuration: 45,
         rates: { "480P": 184000, "1080P": 632500 },
-        note: "10–45 秒单镜"
+        note: "10–45 秒 · 推荐工作流：480P 草稿 ¥0.184/s → 1080P 成片 ¥0.6325/s"
       }
     ]
   },
@@ -508,9 +509,9 @@ function buildRouteTip(input, calc) {
     if (resolution === "480P") extra = duration >= 38 ? " · 480P 无参考 38–45 秒按条 ¥3.45 比 Special 按秒更省" : " · 37 秒内 480P 选 Special 按秒更省";
     if (resolution === "1080P") extra = " · 1080P 仅按秒通道可用，Special 较阿里云百炼省 76.0%";
   } else if (family === "pixverse-v7") {
-    extra = " · 60 秒超长镜头总价 " + money(calc.bestRoute.unitRate * 60) + "（" + resolution + "）";
+    extra = " · 60 秒超长镜头总价 " + money(calc.bestRoute.unitRate * 60) + "（" + resolution + (resolution === "1080P" ? "，较官方约 ¥0.90/s 省 ~62%" : "") + "）";
   } else if (family === "kling-4.5") {
-    extra = " · 45 秒单镜总价 " + money(calc.bestRoute.unitRate * 45) + "（" + resolution + "）";
+    extra = " · 推荐 480P 草稿（¥0.184/s）定镜后再出 1080P 成片（¥0.6325/s） · 45 秒总价 " + money(calc.bestRoute.unitRate * 45);
   }
   return "当前最低单价推荐：" + calc.bestRoute.name + "（" + calc.bestRoute.modelId + "），单次 " + money(calc.bestRoute.attemptCost) + extra;
 }
@@ -588,7 +589,7 @@ function report(input) {
   }
 
   const markdown = [
-    "## " + familyCfg.label + " 视频生成预算（2026-12-21）",
+    "## " + familyCfg.label + " 视频生成预算（2026-12-23）",
     "",
     input.duration + " 秒 · " + input.resolution + " · " + input.attempts + " 次/条 · " + input.clips + " 条/月",
     "",

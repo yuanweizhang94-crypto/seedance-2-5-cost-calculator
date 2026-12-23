@@ -6,7 +6,7 @@ const BASES = new Map([
   ["global", "https://api.lingjingcz.com/api/open/v1"]
 ]);
 
-// All rates stored as exact integer micro-yuan (1,000,000 = CNY 1.00). Verified 2026-12-21.
+// All rates stored as exact integer micro-yuan (1,000,000 = CNY 1.00). Verified 2026-12-23.
 const CATALOG = {
   "seedance-2.6": {
     minD: 4, maxD: 30, res: ["720P"],
@@ -30,6 +30,7 @@ const CATALOG = {
   },
   "pixverse-v7": {
     minD: 10, maxD: 60, res: ["480P", "720P", "1080P"],
+    officialRates: { "1080P": 900000 }, officialName: "Official 1080P ref",
     routes: [
       { name: "Special Per-Second", id: "model-1797423901545409", mode: "sec", minD: 10, maxD: 60, rates: { "480P": 115000, "720P": 207000, "1080P": 345000 } }
     ]
@@ -110,7 +111,7 @@ async function main() {
   console.log("Estimate: CNY " + (best.unit / 1e6).toFixed(2) + "/run | CNY " +
     (perClip / 1e6).toFixed(2) + "/finished clip | CNY " + (monthly / 1e6).toFixed(2) + "/month");
 
-  if (spec.officialRates) {
+  if (spec.officialRates && Object.hasOwn(spec.officialRates, values.resolution)) {
     const offUnit = spec.officialRates[values.resolution] * duration;
     console.log(spec.officialName + ": CNY " + (offUnit / 1e6).toFixed(2) + "/run (save " +
       ((1 - best.unit / offUnit) * 100).toFixed(1) + "%)");

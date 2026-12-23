@@ -15,7 +15,7 @@ BASES = {
     "global": "https://api.lingjingcz.com/api/open/v1",
 }
 
-# Verified live public retail rates (2026-12-21, CNY).
+# Verified live public retail rates (2026-12-23, CNY).
 CATALOG = {
     "seedance-2.6": {
         "min_d": 4,
@@ -44,6 +44,7 @@ CATALOG = {
         "min_d": 10,
         "max_d": 60,
         "res": ["480P", "720P", "1080P"],
+        "official": {"1080P": Decimal("0.90")},
         "routes": [
             ("Special Per-Second", "model-1797423901545409", "sec", 10, 60, {"480P": Decimal("0.115"), "720P": Decimal("0.207"), "1080P": Decimal("0.345")}),
         ],
@@ -111,10 +112,11 @@ def main() -> int:
     monthly = per_clip * args.clips
     print(f"Best YWave route ({args.model}, {args.duration}s, {args.resolution}): {best_name} [{best_id}]")
     print(f"Estimate: CNY {best_unit:.2f}/run | CNY {per_clip:.2f}/finished clip | CNY {monthly:.2f}/month")
-    if "official" in spec:
+    if "official" in spec and args.resolution in spec["official"]:
         off_unit = spec["official"][args.resolution] * args.duration
         saving_pct = (1 - best_unit / off_unit) * 100
-        print(f"Alibaba Cloud Bailian ref: CNY {off_unit:.2f}/run (save {saving_pct:.1f}%)")
+        vendor = "Alibaba Cloud Bailian ref" if args.model == "happywan" else "Official 1080P ref"
+        print(f"{vendor}: CNY {off_unit:.2f}/run (save {saving_pct:.1f}%)")
     elif args.model == "seedance-2.6":
         off_unit = Decimal("1.51") * args.duration
         saving_pct = (1 - best_unit / off_unit) * 100

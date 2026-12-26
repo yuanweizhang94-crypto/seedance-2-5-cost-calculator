@@ -3,29 +3,36 @@ import { parseArgs } from "node:util";
 
 const BASES = new Map([
   ["cn", "https://yw.ljvideo.cn/api/open/v1"],
-  ["global", "https://api.lingjingcz.com/api/open/v1"]
+  ["global", "https://studio.imzyw.com/api/open/v1"]
 ]);
 
-// All rates stored as exact integer micro-yuan (1,000,000 = CNY 1.00). Verified 2026-12-23.
+// All rates stored as exact integer micro-yuan (1,000,000 = CNY 1.00 = 1.00 Credit). Verified 2026-12-26.
 const CATALOG = {
   "seedance-2.6": {
-    minD: 4, maxD: 30, res: ["720P"],
-    officialRefPerSec: 1510000, officialName: "Volcengine ref (CNY 1.51/s)",
+    minD: 4, maxD: 30, res: ["480P", "720P"],
+    officialRates: { "480P": 1150000, "720P": 1510000 }, officialName: "Volcengine / fal.ai / BytePlus ref",
     routes: [
-      { name: "Flash Per-Second", id: "model-392400771926196214", mode: "sec", minD: 4, maxD: 30, rates: { "720P": 115000 } },
-      { name: "Flash Per-Run", id: "model-392334768842175204", mode: "run", minD: 4, maxD: 30, rates: { "720P": 2875000 } },
-      { name: "Flagship Per-Second", id: "model-392314331259042377", mode: "sec", minD: 4, maxD: 30, rates: { "720P": 333500 } },
-      { name: "Super Deal Per-Run", id: "model-1797839494588339", mode: "run", minD: 5, maxD: 30, rates: { "720P": 5175000 } },
-      { name: "Flagship Per-Run (no ref)", id: "model-392326527665961837", mode: "run", minD: 4, maxD: 30, rates: { "720P": 8625000 } }
+      { name: "Flash Per-Second", id: "model-392400771926196214", mode: "sec", minD: 4, maxD: 30, rates: { "480P": 100000, "720P": 120000 } },
+      { name: "Flash Per-Run", id: "model-392334768842175204", mode: "run", minD: 4, maxD: 30, rates: { "480P": 1900000, "720P": 3000000 } },
+      { name: "Flagship Per-Second", id: "model-392314331259042377", mode: "sec", minD: 10, maxD: 30, rates: { "720P": 330000 } },
+      { name: "Full Saver Per-Run", id: "model-1797839494588339", mode: "run", minD: 5, maxD: 30, rates: { "720P": 5000000 } },
+      { name: "Standard Per-Run (no ref)", id: "model-392326527665961837", mode: "run", minD: 10, maxD: 30, rates: { "720P": 8200000 } }
+    ]
+  },
+  "muse-video-2": {
+    minD: 4, maxD: 30, res: ["720P"],
+    officialRates: { "720P": 576000 }, officialName: "Meta Muse Video 2 Official ref ($2.40/30s)",
+    routes: [
+      { name: "Meta Muse Video 2 (Native Audio)", id: "model-394873088030400010", mode: "run", minD: 4, maxD: 30, rates: { "720P": 1900000 } }
     ]
   },
   "happywan": {
     minD: 5, maxD: 45, res: ["480P", "720P", "1080P"],
     officialRates: { "480P": 300000, "720P": 600000, "1080P": 1200000 }, officialName: "Alibaba Cloud Bailian ref",
     routes: [
-      { name: "Special Per-Second", id: "model-388373234946412546", mode: "sec", minD: 10, maxD: 45, rates: { "480P": 92000, "720P": 161000, "1080P": 287500 } },
+      { name: "Special Per-Second", id: "model-388373234946412546", mode: "sec", minD: 10, maxD: 45, rates: { "480P": 120000, "720P": 180000, "1080P": 300000 } },
       { name: "High-Quota Per-Second", id: "model-179675078077178843", mode: "sec", minD: 5, maxD: 45, rates: { "480P": 138000, "720P": 299000, "1080P": 552000 } },
-      { name: "Per-Run (no ref)", id: "model-391156574416556714", mode: "run", minD: 5, maxD: 45, rates: { "480P": 3450000, "720P": 5175000 } }
+      { name: "Per-Run (no ref)", id: "model-391156574416556714", mode: "run", minD: 5, maxD: 45, rates: { "480P": 4025000, "720P": 7475000 } }
     ]
   },
   "pixverse-v7": {
@@ -65,15 +72,15 @@ async function main() {
       resolution: { type: "string", default: "720P" },
       attempts: { type: "string", default: "3" },
       clips: { type: "string", default: "20" },
-      region: { type: "string", default: "cn" },
+      region: { type: "string", default: "global" },
       "read-path": { type: "string" },
       help: { type: "boolean", short: "h" }
     }
   });
   if (values.help) {
-    console.log("Usage: node ywave_api_quickstart.mjs [--model seedance-2.6|happywan|pixverse-v7|kling-4.5|seedance-2.5]\n" +
+    console.log("Usage: node ywave_api_quickstart.mjs [--model seedance-2.6|muse-video-2|happywan|pixverse-v7|kling-4.5|seedance-2.5]\n" +
       "  [--duration 4–60] [--resolution 480P|720P|1080P] [--attempts 1–10] [--clips 1–500]\n" +
-      "  [--region cn|global] [--read-path DOCUMENTED_GET_PATH]");
+      "  [--region global|cn] [--read-path DOCUMENTED_GET_PATH]");
     return;
   }
   const spec = Object.hasOwn(CATALOG, values.model) ? CATALOG[values.model] : null;
@@ -85,7 +92,7 @@ async function main() {
     throw new Error("--resolution for " + values.model + " must be one of: " + spec.res.join(", "));
   }
   const base = BASES.get(values.region);
-  if (!base) throw new Error("--region must be cn or global");
+  if (!base) throw new Error("--region must be global or cn");
   const path = values["read-path"];
   const key = process.env.YWAVE_API_KEY?.trim();
   if (path !== undefined) {
@@ -113,10 +120,6 @@ async function main() {
 
   if (spec.officialRates && Object.hasOwn(spec.officialRates, values.resolution)) {
     const offUnit = spec.officialRates[values.resolution] * duration;
-    console.log(spec.officialName + ": CNY " + (offUnit / 1e6).toFixed(2) + "/run (save " +
-      ((1 - best.unit / offUnit) * 100).toFixed(1) + "%)");
-  } else if (spec.officialRefPerSec) {
-    const offUnit = spec.officialRefPerSec * duration;
     console.log(spec.officialName + ": CNY " + (offUnit / 1e6).toFixed(2) + "/run (save " +
       ((1 - best.unit / offUnit) * 100).toFixed(1) + "%)");
   }

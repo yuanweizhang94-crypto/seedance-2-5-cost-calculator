@@ -12,21 +12,33 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 BASES = {
     "cn": "https://yw.ljvideo.cn/api/open/v1",
-    "global": "https://api.lingjingcz.com/api/open/v1",
+    "global": "https://studio.imzyw.com/api/open/v1",
 }
 
-# Verified live public retail rates (2026-12-23, CNY).
+# Verified live public retail rates (2026-12-26, CNY / YWave Credits).
 CATALOG = {
     "seedance-2.6": {
         "min_d": 4,
         "max_d": 30,
-        "res": ["720P"],
+        "res": ["480P", "720P"],
+        "official": {"480P": Decimal("1.15"), "720P": Decimal("1.51")},
+        "official_name": "Volcengine / fal.ai / BytePlus ref",
         "routes": [
-            ("Flash Per-Second", "model-392400771926196214", "sec", 4, 30, {"720P": Decimal("0.115")}),
-            ("Flash Per-Run", "model-392334768842175204", "run", 4, 30, {"720P": Decimal("2.875")}),
-            ("Flagship Per-Second", "model-392314331259042377", "sec", 4, 30, {"720P": Decimal("0.3335")}),
-            ("Super Deal Per-Run", "model-1797839494588339", "run", 5, 30, {"720P": Decimal("5.175")}),
-            ("Flagship Per-Run (no ref)", "model-392326527665961837", "run", 4, 30, {"720P": Decimal("8.625")}),
+            ("Flash Per-Second", "model-392400771926196214", "sec", 4, 30, {"480P": Decimal("0.10"), "720P": Decimal("0.12")}),
+            ("Flash Per-Run", "model-392334768842175204", "run", 4, 30, {"480P": Decimal("1.90"), "720P": Decimal("3.00")}),
+            ("Flagship Per-Second", "model-392314331259042377", "sec", 10, 30, {"720P": Decimal("0.33")}),
+            ("Full Saver Per-Run", "model-1797839494588339", "run", 5, 30, {"720P": Decimal("5.00")}),
+            ("Standard Per-Run (no ref)", "model-392326527665961837", "run", 10, 30, {"720P": Decimal("8.20")}),
+        ],
+    },
+    "muse-video-2": {
+        "min_d": 4,
+        "max_d": 30,
+        "res": ["720P"],
+        "official": {"720P": Decimal("0.576")},
+        "official_name": "Meta Muse Video 2 Official ref ($2.40/30s)",
+        "routes": [
+            ("Meta Muse Video 2 (Native Audio)", "model-394873088030400010", "run", 4, 30, {"720P": Decimal("1.90")}),
         ],
     },
     "happywan": {
@@ -34,10 +46,11 @@ CATALOG = {
         "max_d": 45,
         "res": ["480P", "720P", "1080P"],
         "official": {"480P": Decimal("0.30"), "720P": Decimal("0.60"), "1080P": Decimal("1.20")},
+        "official_name": "Alibaba Cloud Bailian ref",
         "routes": [
-            ("Special Per-Second", "model-388373234946412546", "sec", 10, 45, {"480P": Decimal("0.092"), "720P": Decimal("0.161"), "1080P": Decimal("0.2875")}),
+            ("Special Per-Second", "model-388373234946412546", "sec", 10, 45, {"480P": Decimal("0.12"), "720P": Decimal("0.18"), "1080P": Decimal("0.30")}),
             ("High-Quota Per-Second", "model-179675078077178843", "sec", 5, 45, {"480P": Decimal("0.138"), "720P": Decimal("0.299"), "1080P": Decimal("0.552")}),
-            ("Per-Run (no ref)", "model-391156574416556714", "run", 5, 45, {"480P": Decimal("3.45"), "720P": Decimal("5.175")}),
+            ("Per-Run (no ref)", "model-391156574416556714", "run", 5, 45, {"480P": Decimal("4.025"), "720P": Decimal("7.475")}),
         ],
     },
     "pixverse-v7": {
@@ -45,6 +58,7 @@ CATALOG = {
         "max_d": 60,
         "res": ["480P", "720P", "1080P"],
         "official": {"1080P": Decimal("0.90")},
+        "official_name": "Official 1080P ref",
         "routes": [
             ("Special Per-Second", "model-1797423901545409", "sec", 10, 60, {"480P": Decimal("0.115"), "720P": Decimal("0.207"), "1080P": Decimal("0.345")}),
         ],
@@ -82,7 +96,7 @@ def main() -> int:
     parser.add_argument("--resolution", choices=["480P", "720P", "1080P"], default="720P")
     parser.add_argument("--attempts", type=int, choices=range(1, 11), default=3, metavar="1–10")
     parser.add_argument("--clips", type=int, choices=range(1, 501), default=20, metavar="1–500")
-    parser.add_argument("--region", choices=BASES, default="cn")
+    parser.add_argument("--region", choices=BASES, default="global")
     parser.add_argument("--read-path", help="Documented GET path relative to /api/open/v1, including leading /")
     args = parser.parse_args()
 
@@ -115,12 +129,8 @@ def main() -> int:
     if "official" in spec and args.resolution in spec["official"]:
         off_unit = spec["official"][args.resolution] * args.duration
         saving_pct = (1 - best_unit / off_unit) * 100
-        vendor = "Alibaba Cloud Bailian ref" if args.model == "happywan" else "Official 1080P ref"
+        vendor = spec.get("official_name", "Official ref")
         print(f"{vendor}: CNY {off_unit:.2f}/run (save {saving_pct:.1f}%)")
-    elif args.model == "seedance-2.6":
-        off_unit = Decimal("1.51") * args.duration
-        saving_pct = (1 - best_unit / off_unit) * 100
-        print(f"Volcengine ref (CNY 1.51/s): CNY {off_unit:.2f}/run (save {saving_pct:.1f}%)")
 
     if args.read_path is None:
         return 0

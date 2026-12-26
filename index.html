@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="2026 AI 视频生成成本计算器：实时对比 Seedance 2.6（全 5 档）、HappyWan 45 秒、PixVerse V7 60 秒、Kling 4.5 与 Seedance 2.5 的 YWave 公开零售价 vs 火山引擎/阿里云百炼官方价。">
-  <title>2026 AI 视频生成成本计算器 · Seedance 2.6 / HappyWan / PixVerse V7 / Kling 4.5</title>
+  <meta name="description" content="2026 AI 视频生成成本计算器：实时对比 Seedance 2.6（$0.02/s 起，全 5 档）、Meta Muse Video 2（720P 30s 原生同步音轨 ¥1.90 / ~$0.37）、HappyWan 45 秒、PixVerse V7 60 秒与 Kling 4.5 的公开实价 vs fal.ai / BytePlus / 火山引擎 / 阿里云百炼官方价。">
+  <title>2026 AI 视频生成成本计算器 · Seedance 2.6 ($0.02/s) / Meta Muse Video 2 (30s 有声 ¥1.90) / HappyWan / PixVerse V7</title>
   <style>
     :root { color-scheme: light; --ink: #09090B; --red: #DC2626; --green: #0F766E; --muted: #56565f; --line: #e4e4e8; --soft: #f6f6f8; }
     * { box-sizing: border-box; }
@@ -12,22 +12,26 @@
     main { width: min(1220px, calc(100% - 64px)); margin: auto; padding: 48px 0 44px; }
     header { padding-bottom: 24px; }
     h1, h2, h3, p { margin: 0; }
-    h1 { font-size: clamp(30px, 4.4vw, 56px); line-height: 1.12; letter-spacing: -.05em; }
+    h1 { font-size: clamp(28px, 4.2vw, 52px); line-height: 1.14; letter-spacing: -.045em; }
     h1 span { display: block; }
-    .hero-price { margin-top: 10px; font-size: .56em; letter-spacing: -.03em; font-weight: 650; }
+    .hero-price { margin-top: 10px; font-size: .54em; letter-spacing: -.025em; font-weight: 650; }
     .hero-price s { color: var(--muted); font-weight: 500; text-decoration-thickness: .08em; }
     .discount { display: inline-block; border-radius: 7px; background: var(--red); color: #fff; padding: 2px 8px; font-size: 12px; font-weight: 700; }
     .best-badge { display: inline-block; border-radius: 7px; background: #fff; color: var(--ink); padding: 2px 8px; font-size: 12px; font-weight: 700; margin-left: 6px; }
     .card:not(.featured) .best-badge { background: var(--green); color: #fff; }
     .model-code { display: inline-block; margin-top: 4px; padding: 2px 6px; border-radius: 6px; background: rgba(9, 9, 11, 0.06); color: var(--muted); font: 11px/1.3 ui-monospace, SFMono-Regular, Menlo, monospace; word-break: break-all; }
     .featured .model-code { background: rgba(255, 255, 255, 0.14); color: #e4e4e8; }
-    .hero-meta { color: var(--muted); margin-top: 12px; max-width: 78ch; }
-    .global-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; margin-bottom: 18px; padding: 13px 16px; border: 1px solid #bfdbfe; border-radius: 14px; background: #eff6ff; color: #1e3a8a; font-size: 13.5px; line-height: 1.45; }
-    .global-cta-copy { flex: 1 1 320px; min-width: 0; }
+    .hero-meta { color: var(--muted); margin-top: 12px; max-width: 82ch; }
+    .global-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; margin-bottom: 18px; padding: 14px 16px; border: 1px solid #bfdbfe; border-radius: 14px; background: #eff6ff; color: #1e3a8a; font-size: 13.5px; line-height: 1.5; }
+    .global-cta-copy { flex: 1 1 360px; min-width: 0; }
     .global-cta strong { color: #0f172a; }
     .global-cta code { padding: 1px 5px; border-radius: 5px; background: rgba(15, 23, 42, 0.06); color: #0f172a; font: 12px/1.3 ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
+    .global-cta-btns { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .global-cta .link.global-btn { background: #1d4ed8; border-color: #1d4ed8; color: #fff; white-space: nowrap; }
     .global-cta .link.global-btn:hover { background: #1e40af; border-color: #1e40af; }
+    .global-cta .link.studio-btn { background: #0f766e; border-color: #0f766e; color: #fff; white-space: nowrap; }
+    .global-cta .link.studio-btn:hover { background: #115e59; border-color: #115e59; }
+    .global-cta .link.escrow-btn { background: #fff; border-color: #93c5fd; color: #1e3a8a; white-space: nowrap; }
     .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
     .tab { padding: 9px 14px; border: 1px solid #c7c7cf; border-radius: 999px; background: #fff; color: var(--ink); font: inherit; font-size: 14px; font-weight: 650; cursor: pointer; }
     .tab[aria-selected="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
@@ -84,19 +88,24 @@
 <body>
 <main>
   <header>
-    <h1>2026 AI 视频生成成本计算器<span class="hero-price" id="hero-price">Seedance 2.6 Flash 30 秒 720P：官方约 <s>¥45.30–¥63.49</s> · YWave 按条 <strong>¥2.88</strong></span></h1>
-    <p class="hero-meta" id="hero-meta">覆盖 Seedance 2.6（全 5 档，Super Deal 支持 30 图+10 视频+10 音频参考）、HappyWan（45 秒单镜）、PixVerse V7（60 秒超长镜，1080P 较官方省 ~62%）、Kling 4.5（480P 草稿→1080P 成片）与 Seedance 2.5。价格为 2026-12-23 YWave 公开零售价（1 积分 = ¥1，¥10 起充，免营业执照、免邀请码，失败自动退积分，5% 终身推荐返积分）。</p>
+    <h1>2026 AI 视频生成成本计算器<span class="hero-price" id="hero-price">Seedance 2.6 Flash 720P <strong>¥0.12/s (~$0.023/s)</strong> · Full Saver 30s <strong>¥5.00 (~$0.032/s)</strong> · Meta Muse Video 2 30s 有声 <strong>¥1.90 (~$0.37)</strong> vs 官方 <s>$2.40–$9.00</s></span></h1>
+    <p class="hero-meta" id="hero-meta">2026-12-26 实时实价核验：覆盖 Seedance 2.6（全 5 档，比 fal.ai / WaveSpeed / BytePlus 省 85%–91%，Full Saver 支持 30 图+10 视频+10 音频参考）、Meta Muse Video 2（720P 4–30s 原生同步音轨一口价 ¥1.90 / ~$0.37，省 85%–89%）、HappyWan（45 秒单镜）、PixVerse V7（60 秒超长镜）与 Kling 4.5。1 积分 = ¥1，国内 ¥10 起充免月卡，海外英文工作台免 +86 手机号，失败任务 100% 自动退积分。</p>
   </header>
 
-  <div class="global-cta" role="region" aria-label="Global API Key Pack for developers outside China">
+  <div class="global-cta" role="region" aria-label="Global Web Studio, REST API Key and Z2U Escrow Store">
     <div class="global-cta-copy">
-      <strong>Global Developers (Outside China):</strong> Need an API key for <strong>Seedance 2.6, Kling 4.5, HappyWan 45s &amp; PixVerse V7 (44 models)</strong> without a China phone number or ICP license? Global endpoint <code>https://api.lingjingcz.com/api/open/v1</code> · Pay-as-you-go from <strong>$15</strong> (USDT / PayPal, no monthly expiry, auto-refund on failed jobs).
+      <strong>Global Developers &amp; Creators (No +86 Phone Needed):</strong> Run <strong>Seedance 2.6 ($0.02/s · Save 85%–91% vs fal.ai / BytePlus)</strong>, <strong>Meta Muse Video 2 (30s Native Synced Audio ~$0.37 flat)</strong>, <strong>PixVerse V7 (60s)</strong> &amp; <strong>HappyWan (45s)</strong> on our English Web Studio or REST API <code>https://studio.imzyw.com/api/open/v1</code> · Pay-as-you-go from <strong>$15 USDT</strong> or <strong>$8.99+ Z2U Buyer Escrow</strong> (<code>ywshop</code>, 100% Positive across Seedance 2.6 / PixVerse / Midjourney / Higgsfield / Leonardo / Runway).
     </div>
-    <a class="link global-btn" href="https://ai.gptyw.pro/video-api.html?utm_source=github_pages&amp;utm_medium=calculator_ui&amp;utm_campaign=cost_calculator" target="_blank" rel="noopener">Get Global API Key Pack →</a>
+    <div class="global-cta-btns">
+      <a class="link studio-btn" href="https://studio.imzyw.com/?utm_source=github_pages&amp;utm_medium=calculator_ui&amp;utm_campaign=seedance-2-5-cost-calculator" target="_blank" rel="noopener">Open English Web Studio →</a>
+      <a class="link global-btn" href="https://ai.gptyw.pro/video-api.html?utm_source=github_pages&amp;utm_medium=calculator_ui&amp;utm_campaign=seedance-2-5-cost-calculator" target="_blank" rel="noopener">Global API Key ($15 USDT) →</a>
+      <a class="link escrow-btn" href="https://www.z2u.com/shop/ywshop" target="_blank" rel="noopener">Z2U Escrow ($8.99+) ↗</a>
+    </div>
   </div>
 
   <nav class="tabs" id="family-tabs" role="tablist" aria-label="选择模型系列">
-    <button type="button" class="tab" role="tab" data-family="seedance-2.6" aria-selected="true">Seedance 2.6（5 档）</button>
+    <button type="button" class="tab" role="tab" data-family="seedance-2.6" aria-selected="true">Seedance 2.6（5 档 · $0.02/s）</button>
+    <button type="button" class="tab" role="tab" data-family="muse-video-2" aria-selected="false">Meta Muse Video 2（30s 有声 ¥1.90）</button>
     <button type="button" class="tab" role="tab" data-family="happywan" aria-selected="false">HappyWan（45 秒）</button>
     <button type="button" class="tab" role="tab" data-family="pixverse-v7" aria-selected="false">PixVerse V7（60 秒）</button>
     <button type="button" class="tab" role="tab" data-family="kling-4.5" aria-selected="false">Kling 4.5（45 秒）</button>
@@ -109,7 +118,7 @@
       <div class="field">
         <label class="label" for="duration">单条视频时长 <output id="duration-value" for="duration">30 秒</output></label>
         <input id="duration" type="range" min="4" max="30" value="30">
-        <p class="caption" id="duration-range-hint">Seedance 2.6 支持 4–30 秒（Super Deal 为 5–30 秒）</p>
+        <p class="caption" id="duration-range-hint">Seedance 2.6 支持 4–30 秒（Full Saver 限 5–30 秒）</p>
       </div>
       <div class="field">
         <label class="label" for="resolution">目标分辨率</label>
@@ -124,9 +133,9 @@
         <input id="clips" type="range" min="1" max="500" value="20">
       </div>
       <div class="field" id="official-field">
-        <label class="label" for="official">火山官方估算口径</label>
+        <label class="label" for="official">火山 / 海外云参考口径</label>
         <select id="official">
-          <option value="ref-151">Seedance 2.6 官方参考（¥1.51/秒）</option>
+          <option value="ref-151">Seedance 2.6 官方/海外基准（¥1.51/秒 · fal.ai ~$0.20/s）</option>
           <option value="enhanced">火山增强版 720P（¥1.814×(5+输出秒)）</option>
           <option value="no-reference">720P 无参考区间（¥1.50–2.10/秒）</option>
           <option value="token">方舟 · 按 Token 用量（¥42/¥70 百万）</option>
@@ -145,9 +154,9 @@
         <label class="toggle"><input id="workflow" type="checkbox" checked> 低成本试样 + 最优成片</label>
         <div id="sample-controls">
           <select id="sample" aria-label="试样模型">
-            <option value="h3">MiniMax-H3 · ¥0.65/次（768P / 15s）</option>
-            <option value="sd26-5s">Seedance 2.6 Flash 5 秒 · ¥0.575/次</option>
-            <option value="sd26-10s">Seedance 2.6 Flash 10 秒 · ¥1.15/次</option>
+            <option value="sd26-480-5s">Seedance 2.6 Flash 480P 5 秒 · ¥0.50/次</option>
+            <option value="sd26-5s" selected>Seedance 2.6 Flash 720P 5 秒 · ¥0.60/次</option>
+            <option value="sd20-fast">Seedance 2.0 Fast 720P 15 秒 · ¥0.95/次</option>
           </select>
         </div>
       </div>
@@ -166,39 +175,40 @@
     </section>
   </div>
 
-  <section class="aux-strip" aria-label="辅助模型与图片参考价">
-    <h2>辅助短视频与出图参考价（2026-12-23 公开零售价）</h2>
+  <section class="aux-strip" aria-label="热门音频视频、4K 超分与关键帧出图参考价">
+    <h2>热门有声视频、4K 视频超分与关键帧出图实价（2026-12-26 实时核验）</h2>
     <div class="aux-grid">
-      <div class="aux-item"><strong>MiniMax-H3</strong> · 768P 15 秒 <strong>¥0.65/次</strong><br><code class="model-code">model-1793543789907796</code></div>
-      <div class="aux-item"><strong>Banana 3（香蕉 3）</strong> · 1K <strong>¥0.345</strong> · 2K <strong>¥0.46</strong> · 4K <strong>¥0.69</strong><br><code class="model-code">model-1796815661017002</code></div>
-      <div class="aux-item"><strong>Magic MJ（四宫格）</strong> · 1K <strong>¥0.575/次</strong> · 2K <strong>¥0.92/次</strong><br><code class="model-code">model-389365808612900864</code></div>
-      <div class="aux-item"><strong>LJ image2.6</strong> · 1K <strong>¥0.05</strong> · 2K <strong>¥0.075</strong> · 4K <strong>¥0.125</strong><br><code class="model-code">model-1793885493943591</code></div>
+      <div class="aux-item"><strong>Meta Muse Video 2（原生有声）</strong> · 720P 4–30 秒一口价 <strong>¥1.90/次 (~$0.37)</strong><br><code class="model-code">model-394873088030400010</code></div>
+      <div class="aux-item"><strong>1080P / 4K 视频超分</strong> · 1080P <strong>¥0.028/s</strong> · 4K <strong>¥0.108/s</strong><br><code class="model-code">model-102055135080874008</code></div>
+      <div class="aux-item"><strong>Banana 3（香蕉 3 · 9 图控角）</strong> · 1K <strong>¥0.345</strong> · 2K <strong>¥0.46</strong> · 4K <strong>¥0.69</strong><br><code class="model-code">model-1796815661017002</code></div>
+      <div class="aux-item"><strong>LJ image2.6（分镜首尾帧）</strong> · 1K <strong>¥0.04</strong> · 2K <strong>¥0.06</strong> · 4K <strong>¥0.10</strong><br><code class="model-code">model-1793885493943591</code></div>
     </div>
   </section>
 
   <noscript><p>请启用 JavaScript 以使用预算计算器。</p></noscript>
   <section class="notes" aria-label="计费说明">
-    <p>按预计成功且计费的生成次数测算，含生成后弃用的试片。平台确认失败的任务自动退积分（¥0 成本）。实际费用以官网账单或 YWave 提交页为准。</p>
-    <p><strong>火山参考口径</strong>：Seedance 2.6 Flash 对比火山 ¥1.51/s（含参考视频同价）；增强版按 ¥1.814×（5 秒输入 + 输出秒）；720P 无参考区间 ¥1.50–2.10/s。<a href="https://docs.volcengine.com/docs/lake-ai-service/video-editing-enhanced-edition?lang=zh">增强版计费说明</a> · <a href="https://docs.volcengine.com/docs/ark/model-pricing?lang=zh">方舟模型价格</a></p>
-    <p><strong>阿里云百炼参考口径（HappyWan / 万相 4.0）</strong>：480P ¥0.30/s · 720P ¥0.60/s · 1080P ¥1.20/s（45 秒 720P 官方 ¥27.00；YWave 按条无参考视频仅 ¥5.175，省 80.8%）。</p>
-    <p><strong>免登录 API 文档与接入</strong>：Native Open API <code>/api/open/v1</code> · New API <code>/api/compat/v1</code> · 火山方舟兼容 <code>/api/compat/v3</code> · 海外加速 <code>https://api.lingjingcz.com</code></p>
+    <p>按预计成功且计费的生成次数测算，含生成后弃用的试片。平台确认失败的任务 100% 自动退积分（¥0 成本），余额永久不过期。</p>
+    <p><strong>Seedance 2.6 与 Meta Muse Video 2 海外及官方基准</strong>：Seedance 2.6 Flash 720P 实价 ¥0.12/s（~$0.023/s，对比 fal.ai / WaveSpeed $0.16–$0.20/s 省 88%，对比火山 ¥1.51/s 省 92.1%）；Full Saver 经济版 5–30s 一口价 ¥5.00/次（~$0.032/s @ 30s，对比 BytePlus / WaveSpeed $0.25–$0.50/s 省 87%–91%）；Meta Muse Video 2 720P 4–30s 原生同步音轨一口价 ¥1.90/次（~$0.37 vs 官方 $2.40/30s 省 85%–89%）。</p>
+    <p><strong>阿里云百炼参考口径（HappyWan / 万相 4.0）</strong>：480P ¥0.30/s · 720P ¥0.60/s · 1080P ¥1.20/s（YWave Special 480P ¥0.12/s · 720P ¥0.18/s · 1080P ¥0.30/s，省 60%–75%）。</p>
+    <p><strong>海外英文白标与国内三协议接入</strong>：Global White-Label Studio &amp; REST API <code>https://studio.imzyw.com/api/open/v1</code>（免 +86 手机号） · 国内直连 <code>https://yw.ljvideo.cn</code>（支持 <code>/api/open/v1</code> · <code>/api/compat/v1</code> · <code>/api/compat/v3</code>）。</p>
   </section>
 
   <footer class="actions">
-    <a class="link conversion" href="https://yw.ljvideo.cn/models?utm_source=github&amp;utm_medium=calculator&amp;utm_campaign=ywave_sd26">前往 YWave 模型广场（¥10 起用，免邀请码） →</a>
-    <a class="link secondary" href="https://yw.ljvideo.cn/api-docs?utm_source=github&amp;utm_medium=calculator&amp;utm_campaign=ywave_sd26">免登录 API 文档</a>
-    <a class="link secondary" href="https://github.com/yuanweizhang94-crypto/ywave-seedance-api-starter">GitHub 代码示例</a>
+    <a class="link conversion" href="https://ai.gptyw.pro/video.html?utm_source=github_pages&amp;utm_medium=calculator_ui&amp;utm_campaign=seedance-2-5-cost-calculator">中文视频商城与算账总表（¥10 起充免月卡） →</a>
+    <a class="link secondary" href="https://studio.imzyw.com/?utm_source=github_pages&amp;utm_medium=calculator_ui&amp;utm_campaign=seedance-2-5-cost-calculator" target="_blank" rel="noopener">Global Web Studio (studio.imzyw.com)</a>
+    <a class="link secondary" href="https://www.z2u.com/shop/ywshop" target="_blank" rel="noopener">Z2U Escrow Store (ywshop)</a>
+    <a class="link secondary" href="https://yw.ljvideo.cn/api-docs?utm_source=github_pages&amp;utm_medium=calculator_ui&amp;utm_campaign=seedance-2-5-cost-calculator">免登录 API 文档</a>
   </footer>
 </main>
 
 <script>
 "use strict";
 
-// All prices are stored as exact integer micro-yuan (1,000,000 = CNY 1.00) to avoid float drift.
+// All prices are stored as exact integer micro-yuan (1,000,000 = CNY 1.00 = 1.00 Credit) to avoid float drift.
 const SAMPLES = {
-  "h3": { name: "MiniMax-H3（768P/15s）", modelId: "model-1793543789907796", cost: 650000 },
-  "sd26-5s": { name: "Seedance 2.6 Flash 5 秒", modelId: "model-392400771926196214", cost: 575000 },
-  "sd26-10s": { name: "Seedance 2.6 Flash 10 秒", modelId: "model-392400771926196214", cost: 1150000 }
+  "sd26-480-5s": { name: "Seedance 2.6 Flash 480P 5 秒", modelId: "model-392400771926196214", cost: 500000 },
+  "sd26-5s": { name: "Seedance 2.6 Flash 720P 5 秒", modelId: "model-392400771926196214", cost: 600000 },
+  "sd20-fast": { name: "Seedance 2.0 Fast 720P 15 秒", modelId: "model-380964836437125373", cost: 950000 }
 };
 
 const FAMILIES = {
@@ -207,9 +217,9 @@ const FAMILIES = {
     minDuration: 4,
     maxDuration: 30,
     defaultDuration: 30,
-    resolutions: ["720P"],
+    resolutions: ["720P", "480P"],
     defaultResolution: "720P",
-    durationHint: "Seedance 2.6 支持 4–30 秒（Super Deal 按条限 5–30 秒）",
+    durationHint: "Seedance 2.6 支持 4–30 秒（Full Saver 限 5–30 秒；Flagship/标准版限 10–30 秒）",
     officialVendor: "volcengine",
     routes: [
       {
@@ -219,8 +229,8 @@ const FAMILIES = {
         mode: "per_second",
         minDuration: 4,
         maxDuration: 30,
-        rates: { "720P": 115000 },
-        note: "含参考视频同价 ¥0.115/s"
+        rates: { "480P": 100000, "720P": 120000 },
+        note: "含参考视频同价 · 720P ¥0.12/s (~$0.023/s vs fal.ai $0.16–$0.20/s 省 88%)"
       },
       {
         id: "sd26-flash-run",
@@ -229,38 +239,61 @@ const FAMILIES = {
         mode: "per_run",
         minDuration: 4,
         maxDuration: 30,
-        rates: { "720P": 2875000 },
-        note: "¥2.875/次 · 25–30 秒比按秒更省"
+        rates: { "480P": 1900000, "720P": 3000000 },
+        note: "720P ¥3.00/次 (~$0.58，>=25s 更省) · 480P ¥1.90/次 (>=19s 更省)"
       },
       {
         id: "sd26-flag-sec",
-        name: "Flagship 按秒",
+        name: "Flagship 满血按秒",
         modelId: "model-392314331259042377",
         mode: "per_second",
-        minDuration: 4,
+        minDuration: 10,
         maxDuration: 30,
-        rates: { "720P": 333500 },
-        note: "¥0.3335/s · 4–15 秒旗舰首选"
+        rates: { "720P": 330000 },
+        note: "¥0.33/s (~$0.064/s) · 30 图+10 视频+10 音频参考 · 10–15 秒旗舰首选"
       },
       {
         id: "sd26-super-run",
-        name: "Super Deal 按条",
+        name: "Full Saver 超级特惠按条",
         modelId: "model-1797839494588339",
         mode: "per_run",
         minDuration: 5,
         maxDuration: 30,
-        rates: { "720P": 5175000 },
-        note: "¥5.175/次 · 5–30 秒 · 30 图+10 视频+10 音频参考 · >=16 秒胜 Flagship 按秒"
+        rates: { "720P": 5000000 },
+        note: "¥5.00/次 (~$0.032/s @ 30s vs BytePlus $0.25–$0.50/s 省 87%–91%) · 30 图+10 视频+10 音频 · >=16 秒胜按秒"
       },
       {
         id: "sd26-flag-run",
-        name: "Flagship 按条（无参考）",
+        name: "Standard 标准版按条（无参考）",
         modelId: "model-392326527665961837",
+        mode: "per_run",
+        minDuration: 10,
+        maxDuration: 30,
+        rates: { "720P": 8200000 },
+        note: "¥8.20/次 · 10–30 秒无参考视频备用队列"
+      }
+    ]
+  },
+  "muse-video-2": {
+    label: "Meta Muse Video 2",
+    minDuration: 4,
+    maxDuration: 30,
+    defaultDuration: 30,
+    resolutions: ["720P"],
+    defaultResolution: "720P",
+    durationHint: "Meta Muse Video 2 支持 4–30 秒 720P 24fps 原生同步音轨（一口价 ¥1.90/次 ≈ $0.37）",
+    officialVendor: "muse",
+    museRatePerSec: 576000,
+    routes: [
+      {
+        id: "muse2-flat",
+        name: "Muse Video 2 原生有声一口价",
+        modelId: "model-394873088030400010",
         mode: "per_run",
         minDuration: 4,
         maxDuration: 30,
-        rates: { "720P": 8625000 },
-        note: "¥8.625/次 · 无参考视频 · 26–30 秒胜 Flagship 按秒"
+        rates: { "720P": 1900000 },
+        note: "¥1.90/次 (~$0.37) · 4–30 秒一口价 · 原生同步环境/动作音轨 + 最多 10 张参考图"
       }
     ]
   },
@@ -282,8 +315,8 @@ const FAMILIES = {
         mode: "per_second",
         minDuration: 10,
         maxDuration: 45,
-        rates: { "480P": 92000, "720P": 161000, "1080P": 287500 },
-        note: "10–45 秒 · 较阿里云百炼省 69.3%–76.0%"
+        rates: { "480P": 120000, "720P": 180000, "1080P": 300000 },
+        note: "10–45 秒 · 较阿里云百炼省 60%–75%（较 Runway $0.12/s 省 ~70%）"
       },
       {
         id: "hw-hq-sec",
@@ -302,8 +335,8 @@ const FAMILIES = {
         mode: "per_run",
         minDuration: 5,
         maxDuration: 45,
-        rates: { "480P": 3450000, "720P": 5175000 },
-        note: "5–45 秒无参考视频 · 720P 45s 省 80.8%"
+        rates: { "480P": 4025000, "720P": 7475000 },
+        note: "5–45 秒无参考视频 · 480P >=34s / 720P >=42s 比按秒更省"
       }
     ]
   },
@@ -325,7 +358,7 @@ const FAMILIES = {
         minDuration: 10,
         maxDuration: 60,
         rates: { "480P": 115000, "720P": 207000, "1080P": 345000 },
-        note: "10–60 秒超长镜头 · 1080P 较官方约 ¥0.90/s 省 ~62%"
+        note: "10–60 秒超长镜头 · 1080P (~$0.067/s) 较官方约 ¥0.90/s 省 ~62%"
       }
     ]
   },
@@ -358,7 +391,7 @@ const FAMILIES = {
     defaultDuration: 30,
     resolutions: ["480P", "720P"],
     defaultResolution: "720P",
-    durationHint: "Seedance 2.5 仍在服，支持 4–30 秒",
+    durationHint: "Seedance 2.5 传统通道（4–30 秒，推荐优先使用性价比更高的 Seedance 2.6）",
     officialVendor: "volcengine",
     routes: [
       {
@@ -377,6 +410,14 @@ const FAMILIES = {
 
 function computeOfficialAttempt(familyCfg, input) {
   const { duration, resolution, official, tokens, videoInput } = input;
+  if (familyCfg.officialVendor === "muse") {
+    const cost = familyCfg.museRatePerSec * duration;
+    return {
+      label: "Meta 官方 API 参考",
+      range: [cost, cost],
+      detail: "720P 有声 · 约 $0.08/s（30s = $2.40 ≈ ¥17.28）"
+    };
+  }
   if (familyCfg.officialVendor === "bailian") {
     const rate = familyCfg.bailianRates[resolution];
     if (!rate) return { label: "阿里云百炼官方", range: null, detail: "当前分辨率无官方参考" };
@@ -401,11 +442,11 @@ function computeOfficialAttempt(familyCfg, input) {
       return { label: "火山方舟官方（Token）", range: null, detail: "请填写每次生成的 Token 用量" };
     }
     if (resolution !== "720P") {
-      return { label: "火山官方参考", range: null, detail: "此参考仅适用 720P，可切换方舟 Token 口径" };
+      return { label: "火山官方参考", range: [duration * 1150000, duration * 1150000], detail: "480P · ¥1.15/秒参考基准" };
     }
     if (official === "ref-151") {
       const cost = duration * 1510000;
-      return { label: "火山官方参考", range: [cost, cost], detail: "720P · ¥1.51/秒基准" };
+      return { label: "火山 / 海外云参考", range: [cost, cost], detail: "720P · ¥1.51/秒基准（fal.ai $0.16–$0.20/s · BytePlus $0.25–$0.50/s）" };
     }
     if (official === "enhanced") {
       const cost = (duration + 5) * 1814000;
@@ -453,7 +494,7 @@ function calculate(input) {
 
   let workflowResult = null;
   if (workflow && bestRoute) {
-    const sampleCfg = SAMPLES[sample];
+    const sampleCfg = SAMPLES[sample] || SAMPLES["sd26-5s"];
     const trialCount = Math.max(0, attempts - 1);
     const clipCost = trialCount * sampleCfg.cost + bestRoute.attemptCost;
     const sameFinal = bestRoute.attemptCost * attempts;
@@ -512,15 +553,23 @@ function buildRouteTip(input, calc) {
   if (!calc.bestRoute) return "当前参数暂无匹配线路，请调整时长或分辨率。";
   let extra = "";
   if (family === "seedance-2.6") {
-    extra = duration >= 25
-      ? " · 25–30 秒选 Flash 按条（¥2.875）比按秒省钱；Flagship 16–30 秒优先选 Super Deal 按条（¥5.175）"
-      : duration >= 16
-        ? " · 24 秒内 Flash 按秒更省；若需 Flagship，16–30 秒选 Super Deal 按条（¥5.175）更划算"
-        : " · 15 秒内按秒更灵活；25 秒以上切按条更省";
+    if (resolution === "480P") {
+      extra = duration >= 19
+        ? " · 480P 19–30 秒选 Flash 按条（¥1.90）比按秒（¥0.10/s）更省"
+        : " · 480P 18 秒内选 Flash 按秒（¥0.10/s）更省";
+    } else {
+      extra = duration >= 25
+        ? " · 720P 25–30 秒选 Flash 按条（¥3.00 ≈ $0.58）比按秒更省；多参旗舰 16–30 秒选 Full Saver 按条（¥5.00 ≈ $0.032/s）"
+        : duration >= 16
+          ? " · 24 秒内 Flash 按秒（¥0.12/s ≈ $0.023/s）更省；若需 30 图+10 视频多参控角，16–30 秒选 Full Saver（¥5.00）更划算"
+          : " · 15 秒内按秒更灵活；有声镜头亦可切 Meta Muse Video 2（¥1.90/30s 一口价）";
+    }
+  } else if (family === "muse-video-2") {
+    extra = " · 4–30 秒 720P 原生同步音轨一口价 ¥1.90/次（~$0.37 vs 官方 $2.40，跑满 30 秒性价比极高）";
   } else if (family === "happywan") {
-    if (resolution === "720P") extra = duration >= 33 ? " · 720P 无参考 33–45 秒按条 ¥5.175 比 Special 按秒更省" : " · 32 秒内 720P 选 Special 按秒更省";
-    if (resolution === "480P") extra = duration >= 38 ? " · 480P 无参考 38–45 秒按条 ¥3.45 比 Special 按秒更省" : " · 37 秒内 480P 选 Special 按秒更省";
-    if (resolution === "1080P") extra = " · 1080P 仅按秒通道可用，Special 较阿里云百炼省 76.0%";
+    if (resolution === "720P") extra = duration >= 42 ? " · 720P 无参考 42–45 秒按条 ¥7.475 比 Special 按秒更省" : " · 41 秒内 720P 选 Special 按秒（¥0.18/s）更省";
+    if (resolution === "480P") extra = duration >= 34 ? " · 480P 无参考 34–45 秒按条 ¥4.025 比 Special 按秒更省" : " · 33 秒内 480P 选 Special 按秒（¥0.12/s）更省";
+    if (resolution === "1080P") extra = " · 1080P Special（¥0.30/s）较阿里云百炼省 75.0%";
   } else if (family === "pixverse-v7") {
     extra = " · 60 秒超长镜头总价 " + money(calc.bestRoute.unitRate * 60) + "（" + resolution + (resolution === "1080P" ? "，较官方约 ¥0.90/s 省 ~62%" : "") + "）";
   } else if (family === "kling-4.5") {
@@ -602,7 +651,7 @@ function report(input) {
   }
 
   const markdown = [
-    "## " + familyCfg.label + " 视频生成预算（2026-12-23）",
+    "## " + familyCfg.label + " 视频生成预算（2026-12-26）",
     "",
     input.duration + " 秒 · " + input.resolution + " · " + input.attempts + " 次/条 · " + input.clips + " 条/月",
     "",
@@ -612,7 +661,7 @@ function report(input) {
     "",
     ...notes,
     "",
-    "数据来源：YWave 公开零售价（1 积分 = ¥1，¥10 起充，免营业执照与邀请码，失败自动退积分）：https://yw.ljvideo.cn/models"
+    "数据来源：YWave 公开实价（1 积分 = ¥1，免月卡，失败 100% 自动退积分） · Global Studio: https://studio.imzyw.com · CN: https://ai.gptyw.pro/video.html"
   ].join("\n");
 
   return { calc, rows, notes, tip: buildRouteTip(input, calc), markdown };
